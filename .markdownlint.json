@@ -1,0 +1,52 @@
+{
+  "default": true,
+  "line-length": {
+    "line_length": 120,
+    "code_blocks": false,
+    "tables": false
+  },
+  "no-inline-html": {
+    "allowed_elements": ["img", "a", "br", "details", "summary"]
+  },
+  "no-duplicate-heading": {
+    "siblings_only": true
+  },
+  "ul-style": {
+    "style": "dash"
+  },
+  "ol-prefix": {
+    "style": "ordered"
+  },
+  "no-hard-tabs": true,
+  "no-trailing-spaces": true,
+  "no-multiple-blanks": {
+    "maximum": 2
+  },
+  "blanks-around-headings": {
+    "lines_above": 1,
+    "lines_below": 1
+  },
+  "blanks-around-fences": true,
+  "blanks-around-lists": true,
+  "hr-style": {
+    "style": "---"
+  },
+  "emphasis-style": {
+    "style": "asterisk"
+  },
+  "strong-style": {
+    "style": "asterisk"
+  },
+  "ul-indent": {
+    "indent": 2
+  },
+  "list-marker-space": true,
+  "fenced-code-language": true,
+  "first-line-heading": false,
+  "no-missing-space-atx": true,
+  "no-multiple-space-atx": true,
+  "no-trailing-punctuation": {
+    "punctuation": ".,;:!"
+  },
+  "single-trailing-newline": true
+}

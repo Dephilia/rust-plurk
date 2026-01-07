@@ -1,0 +1,62 @@
+# Pre-commit hooks configuration for plurrrk
+# See https://pre-commit.com for more information
+
+repos:
+  # Pre-commit meta-hooks
+  - repo: meta
+    hooks:
+      - id: check-hooks-apply
+      - id: check-useless-excludes
+
+  # General file checks (fast)
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.5.0
+    hooks:
+      # Whitespace checks
+      - id: trailing-whitespace
+        args: [--markdown-linebreak-ext=md]
+      - id: end-of-file-fixer
+      - id: fix-byte-order-marker
+
+      # Format validation
+      - id: check-yaml
+      - id: check-toml
+      - id: check-json
+      - id: check-merge-conflict
+
+      # Security checks
+      - id: detect-private-key
+
+      # Other useful checks
+      - id: mixed-line-ending
+        args: [--fix=lf]
+      - id: check-added-large-files
+        args: [--maxkb=1000]
+      - id: check-case-conflict
+
+  # Markdown linting
+  - repo: https://github.com/igorshubovych/markdownlint-cli
+    rev: v0.37.0
+    hooks:
+      - id: markdownlint
+        args: [--config, .markdownlint.json, --fix]
+
+  # Rust tooling
+  - repo: https://github.com/doublify/pre-commit-rust
+    rev: v1.0
+    hooks:
+      # Check code formatting
+      - id: fmt
+        args: [--manifest-path=Cargo.toml, --, --check]
+
+      # Run clippy with warnings as errors
+      - id: clippy
+        args: [--manifest-path=Cargo.toml, --, -D, warnings]
+
+      # Optional: Uncomment to run tests on commit (slower)
+      # - id: cargo-test
+      #   args: [--manifest-path=Cargo.toml]
+
+      # Optional: Uncomment to build on commit (much slower)
+      # - id: cargo-check
+      #   args: [--manifest-path=Cargo.toml]

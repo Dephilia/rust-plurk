@@ -18,3 +18,8 @@ key.toml
 
 # coverage report
 tarpaulin-report.html
+
+# Pre-commit cache
+.pre-commit-cache/
+
+CLAUDE.md
