@@ -44,7 +44,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
             println!("Posted: {}", posted);
         }
 
-        if plurk.favorers.len() > 0 {
+        if !plurk.favorers.is_empty() {
             println!("Favorers: {}", plurk.favorers.len());
         }
 

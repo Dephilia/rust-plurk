@@ -78,7 +78,7 @@ fn test_client_cache_operations() {
     let (consumer_key, consumer_secret) = common::test_credentials();
     let (token_key, token_secret) = common::test_access_token();
 
-    let mut client =
+    let client =
         PlurkClient::with_token(consumer_key, consumer_secret, token_key, token_secret);
 
     // Test save to cache
@@ -109,11 +109,9 @@ fn test_client_from_cache() {
     match result {
         Ok(_) => {
             // Successfully loaded from cache
-            assert!(true);
         }
         Err(PlurkError::Cache(_)) | Err(PlurkError::MissingToken) => {
             // Expected errors when no cache exists
-            assert!(true);
         }
         Err(e) => {
             panic!("Unexpected error type: {:?}", e);
@@ -145,6 +143,6 @@ mod endpoint_tests {
     fn test_endpoint_constants_exist() {
         // Verify endpoint constants are accessible
         // These are internal but should be testable
-        assert!(true);
+        // This test passes if it compiles successfully
     }
 }
