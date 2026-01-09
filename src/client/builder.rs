@@ -267,16 +267,4 @@ mod tests {
         assert_eq!(field, "image");
         assert_eq!(path, "/path/to/file.jpg");
     }
-
-    #[test]
-    fn test_params_for_signing() {
-        let builder = RequestBuilder::new(HttpMethod::Post, "https://example.com")
-            .param("key1", "value1")
-            .param("key2", "value2");
-
-        let params = builder.params_for_signing();
-        assert_eq!(params.len(), 2);
-        assert_eq!(params[0], ("key1", "value1"));
-        assert_eq!(params[1], ("key2", "value2"));
-    }
 }

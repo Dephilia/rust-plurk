@@ -73,7 +73,7 @@ fn test_cache_path_is_accessible() {
     let cache_path = store.cache_path();
 
     // Verify we can get a cache path
-    assert!(cache_path.to_string_lossy().len() > 0);
+    assert!(!cache_path.to_string_lossy().is_empty());
     assert!(cache_path.to_string_lossy().contains("plurrrk"));
 }
 

@@ -178,6 +178,20 @@ impl Credentials {
         &self.consumer_key
     }
 
+    /// Returns the consumer secret.
+    ///
+    /// # Examples
+    ///
+    /// ```
+    /// use plurrrk::auth::Credentials;
+    ///
+    /// let creds = Credentials::new("my_key", "my_secret");
+    /// assert_eq!(creds.consumer_secret(), "my_secret");
+    /// ```
+    pub fn consumer_secret(&self) -> &str {
+        &self.consumer_secret
+    }
+
     /// Returns the token key if available.
     ///
     /// # Examples
@@ -193,6 +207,23 @@ impl Credentials {
     /// ```
     pub fn token_key(&self) -> Option<&str> {
         self.token.as_ref().map(|t| t.key.as_str())
+    }
+
+    /// Returns the token secret if available.
+    ///
+    /// # Examples
+    ///
+    /// ```
+    /// use plurrrk::auth::Credentials;
+    ///
+    /// let creds = Credentials::new("ck", "cs");
+    /// assert_eq!(creds.token_secret(), None);
+    ///
+    /// let creds = creds.with_token("tk", "ts");
+    /// assert_eq!(creds.token_secret(), Some("ts"));
+    /// ```
+    pub fn token_secret(&self) -> Option<&str> {
+        self.token.as_ref().map(|t| t.secret.as_str())
     }
 
     /// Returns the token key and secret as a tuple if available.
